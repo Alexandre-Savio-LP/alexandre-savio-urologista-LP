@@ -68,8 +68,21 @@ function applyRouteMeta(html, route) {
     );
 }
 
+function inlineStylesheets(html) {
+  return html.replace(
+    /<link\s+rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/gi,
+    (match, href) => {
+      const cssPath = path.join(distDir, href.replace(/^\//, ''));
+      if (!fs.existsSync(cssPath)) return match;
+      const css = fs.readFileSync(cssPath, 'utf-8');
+      return `<style>${css}</style>`;
+    }
+  );
+}
+
 async function run() {
-  const template = fs.readFileSync(templatePath, 'utf-8');
+  const rawTemplate = fs.readFileSync(templatePath, 'utf-8');
+  const template = inlineStylesheets(rawTemplate);
   const { render } = await import(pathToFileURL(serverEntryPath).href);
 
   for (const route of routes) {

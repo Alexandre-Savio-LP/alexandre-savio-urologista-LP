@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
 import {
   trackWhatsAppClick,
   trackDoctoraliaClick,
@@ -212,10 +211,11 @@ export default function Home() {
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full overflow-hidden border border-white/20 shrink-0">
               <img 
-                src="/heroalexandre.webp" 
+                src="/fotoperfilalexandre.webp" 
                 alt="Dr. Alexandre Sávio" 
                 width={40}
                 height={40}
+                decoding="async"
                 className="w-full h-full object-cover object-top"
               />
             </div>
@@ -261,13 +261,15 @@ export default function Home() {
         {/* IMAGEM (Fundo 70/30 no Mobile, Metade Direita no Desktop) */}
         <div className="absolute inset-0 top-20 pointer-events-none lg:w-[55%] lg:left-auto lg:right-0">
           <img 
-            src="/heroalexandre.webp" 
+            src="/heroalexandre-mobile.webp"
+            srcSet="/heroalexandre-mobile.webp 540w, /heroalexandre.webp 900w"
+            sizes="(max-width: 1024px) 100vw, 55vw"
             alt="Dr. Alexandre Sávio - Médico Urologista em Goiânia" 
             width={900}
             height={1600}
             loading="eager"
             fetchPriority="high"
-            decoding="async"
+            decoding="sync"
             className="w-full h-full object-cover object-top lg:object-[center_top] opacity-100"
           />
           {/* Tratamento de Fundo Mobile: Degradê vertical subindo da base */}
@@ -283,12 +285,7 @@ export default function Home() {
 
         {/* CONTEÚDO (Base no Mobile, Esquerda no Desktop) */}
         <div className="relative z-10 w-full px-6 pb-12 sm:pb-16 lg:pb-0 lg:py-24 max-w-7xl mx-auto flex flex-col justify-end lg:justify-center flex-1">
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="flex flex-col items-start text-left w-full max-w-3xl lg:max-w-[55%] mt-auto lg:mt-0"
-          >
+          <div className="flex flex-col items-start text-left w-full max-w-3xl lg:max-w-[55%] mt-auto lg:mt-0">
             {/* Tag de Especialidade */}
             <div className="flex items-center gap-2 mb-3">
               <span className="font-body text-[10px] sm:text-xs text-slate-300 font-medium tracking-widest uppercase">
@@ -311,13 +308,13 @@ export default function Home() {
               <button 
                 type="button"
                 onClick={() => handleWhatsApp('hero')}
-                className="w-full sm:w-auto bg-[#059669] hover:bg-[#047857] text-white font-medium px-8 py-3.5 rounded-xl flex items-center justify-center gap-3 transition-all transform hover:scale-[1.02] active:scale-95 shadow-lg shadow-slate-950/50 text-sm md:text-base"
+                className="w-full sm:w-auto bg-[#047857] hover:bg-[#065f46] text-white font-medium px-8 py-3.5 rounded-xl flex items-center justify-center gap-3 transition-all transform hover:scale-[1.02] active:scale-95 shadow-lg shadow-slate-950/50 text-sm md:text-base"
               >
                 <MessageCircle className="w-5 h-5 text-emerald-100" aria-hidden="true" />
                 <span>Agendar Consulta</span>
               </button>
             </div>
-          </motion.div>
+          </div>
         </div>
       </header>
 
@@ -341,39 +338,24 @@ export default function Home() {
         <div className="max-w-6xl mx-auto">
           
           {/* Métricas Transferidas do Hero para o topo desta seção */}
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={{
-              hidden: { opacity: 0 },
-              visible: { opacity: 1, transition: { staggerChildren: 0.15, delayChildren: 0.1 } }
-            }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full bg-white rounded-2xl p-8 shadow-sm border border-slate-200/80 mb-20"
-          >
-            <motion.div variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } } }} className="flex flex-col items-center text-center md:border-r border-slate-200 pb-6 md:pb-0">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full bg-white rounded-2xl p-8 shadow-sm border border-slate-200/80 mb-20">
+            <div className="flex flex-col items-center text-center md:border-r border-slate-200 pb-6 md:pb-0">
               <span className="text-3xl font-heading font-semibold text-slate-900 mb-1">+30 Anos</span>
-              <span className="text-sm text-slate-500 font-light leading-snug">de Experiência</span>
-            </motion.div>
+              <span className="text-sm text-slate-600 font-light leading-snug">de Experiência</span>
+            </div>
 
-            <motion.div variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } } }} className="flex flex-col items-center text-center md:border-r border-slate-200 pb-6 md:pb-0">
+            <div className="flex flex-col items-center text-center md:border-r border-slate-200 pb-6 md:pb-0">
               <span className="text-3xl font-heading font-semibold text-slate-900 mb-1">SBU & AMB</span>
-              <span className="text-sm text-slate-500 font-light leading-snug">Título de especialista</span>
-            </motion.div>
+              <span className="text-sm text-slate-600 font-light leading-snug">Título de especialista</span>
+            </div>
 
-            <motion.div variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } } }} className="flex flex-col items-center text-center">
+            <div className="flex flex-col items-center text-center">
               <span className="text-3xl font-heading font-semibold text-slate-900 mb-1">UFG</span>
-              <span className="text-sm text-slate-500 font-light leading-snug">Graduação e Residência</span>
-            </motion.div>
-          </motion.div>
+              <span className="text-sm text-slate-600 font-light leading-snug">Graduação e Residência</span>
+            </div>
+          </div>
 
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="text-center mb-16 max-w-3xl mx-auto"
-          >
+          <div className="text-center mb-16 max-w-3xl mx-auto">
             <span className="text-xs font-semibold tracking-widest text-emerald-800 uppercase mb-2 block">
               Para quem é
             </span>
@@ -387,19 +369,7 @@ export default function Home() {
             {/* Nova Lista: Principais casos atendidos */}
             <div className="mt-10">
               <h3 className="text-slate-800 font-medium text-lg mb-6 text-center">Principais casos atendidos:</h3>
-              <motion.ul 
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                variants={{
-                  hidden: { opacity: 0 },
-                  visible: {
-                    opacity: 1,
-                    transition: { staggerChildren: 0.1 }
-                  }
-                }}
-                className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left max-w-2xl mx-auto"
-              >
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left max-w-2xl mx-auto">
                 {[
                   "Sintomas urinários",
                   "Alterações na próstata",
@@ -409,33 +379,23 @@ export default function Home() {
                   "Prevenção em saúde masculina",
                   "Avaliação urológica geral"
                 ].map((item, index) => (
-                  <motion.li
+                  <li
                     key={index}
-                    variants={{
-                      hidden: { opacity: 0, x: -15 },
-                      visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: "easeOut" } }
-                    }}
                     className="flex items-center gap-4 p-3 sm:p-4 rounded-xl bg-white border border-slate-200/80 hover:bg-white hover:border-emerald-200 hover:shadow-lg hover:shadow-emerald-900/5 hover:-translate-y-1 transition-all duration-300 group cursor-default"
                   >
                     <div className="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center group-hover:bg-emerald-100 transition-colors duration-300">
-                      <div className="w-2 h-2 rounded-full bg-emerald-500 group-hover:scale-125 transition-transform duration-300" />
+                      <div className="w-2 h-2 rounded-full bg-emerald-600 group-hover:scale-125 transition-transform duration-300" />
                     </div>
                     <span className="text-slate-700 text-sm font-medium group-hover:text-emerald-900 transition-colors duration-300">
                       {item}
                     </span>
-                  </motion.li>
+                  </li>
                 ))}
-              </motion.ul>
+              </ul>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div 
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="mt-14 text-center flex flex-col items-center gap-6"
-          >
+          <div className="mt-14 text-center flex flex-col items-center gap-6">
             <p className="text-slate-600 text-base md:text-lg font-light leading-relaxed">
               Cada caso exige escuta, exame clínico e conduta médica individualizada.
             </p>
@@ -447,7 +407,7 @@ export default function Home() {
               <span>Falar pelo WhatsApp</span>
               <ArrowRight className="w-4 h-4 text-emerald-400" aria-hidden="true" />
             </button>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -474,12 +434,12 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-bold text-slate-900">Wilson Reinaldo</span>
-                    <span className="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <span className="bg-emerald-100 text-emerald-900 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
                       Consulta verificada <CheckCircle2 className="w-3 h-3" />
                     </span>
                   </div>
                 </div>
-                <div className="flex text-emerald-600">
+                <div className="flex text-emerald-700" aria-label="Avaliação 5 de 5 estrelas">
                   {"★★★★★".split("").map((star, i) => (
                     <span key={i} className="text-lg">{star}</span>
                   ))}
@@ -499,12 +459,12 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-bold text-slate-900">Hortencia</span>
-                    <span className="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <span className="bg-emerald-100 text-emerald-900 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
                       Consulta verificada <CheckCircle2 className="w-3 h-3" />
                     </span>
                   </div>
                 </div>
-                <div className="flex text-emerald-600">
+                <div className="flex text-emerald-700" aria-label="Avaliação 5 de 5 estrelas">
                   {"★★★★★".split("").map((star, i) => (
                     <span key={i} className="text-lg">{star}</span>
                   ))}
@@ -524,12 +484,12 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-bold text-slate-900">Antônio Rego</span>
-                    <span className="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <span className="bg-emerald-100 text-emerald-900 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
                       Consulta verificada <CheckCircle2 className="w-3 h-3" />
                     </span>
                   </div>
                 </div>
-                <div className="flex text-emerald-600">
+                <div className="flex text-emerald-700" aria-label="Avaliação 5 de 5 estrelas">
                   {"★★★★★".split("").map((star, i) => (
                     <span key={i} className="text-lg">{star}</span>
                   ))}
@@ -549,12 +509,12 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-bold text-slate-900">Bruno de Barros Borges</span>
-                    <span className="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <span className="bg-emerald-100 text-emerald-900 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
                       Consulta verificada <CheckCircle2 className="w-3 h-3" />
                     </span>
                   </div>
                 </div>
-                <div className="flex text-emerald-600">
+                <div className="flex text-emerald-700" aria-label="Avaliação 5 de 5 estrelas">
                   {"★★★★★".split("").map((star, i) => (
                     <span key={i} className="text-lg">{star}</span>
                   ))}
@@ -574,12 +534,12 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-bold text-slate-900">Genildo</span>
-                    <span className="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <span className="bg-emerald-100 text-emerald-900 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
                       Consulta verificada <CheckCircle2 className="w-3 h-3" />
                     </span>
                   </div>
                 </div>
-                <div className="flex text-emerald-600">
+                <div className="flex text-emerald-700" aria-label="Avaliação 5 de 5 estrelas">
                   {"★★★★★".split("").map((star, i) => (
                     <span key={i} className="text-lg">{star}</span>
                   ))}
@@ -599,12 +559,12 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-bold text-slate-900">Antônio Júlio César Aires de Morais</span>
-                    <span className="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <span className="bg-emerald-100 text-emerald-900 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
                       Consulta verificada <CheckCircle2 className="w-3 h-3" />
                     </span>
                   </div>
                 </div>
-                <div className="flex text-emerald-600">
+                <div className="flex text-emerald-700" aria-label="Avaliação 5 de 5 estrelas">
                   {"★★★★★".split("").map((star, i) => (
                     <span key={i} className="text-lg">{star}</span>
                   ))}
@@ -624,12 +584,12 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-bold text-slate-900">Daniela Cristina</span>
-                    <span className="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <span className="bg-emerald-100 text-emerald-900 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
                       Consulta verificada <CheckCircle2 className="w-3 h-3" />
                     </span>
                   </div>
                 </div>
-                <div className="flex text-emerald-600">
+                <div className="flex text-emerald-700" aria-label="Avaliação 5 de 5 estrelas">
                   {"★★★★★".split("").map((star, i) => (
                     <span key={i} className="text-lg">{star}</span>
                   ))}
@@ -649,12 +609,12 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-bold text-slate-900">Andre Tadeu de Freitas</span>
-                    <span className="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <span className="bg-emerald-100 text-emerald-900 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
                       Consulta verificada <CheckCircle2 className="w-3 h-3" />
                     </span>
                   </div>
                 </div>
-                <div className="flex text-emerald-600">
+                <div className="flex text-emerald-700" aria-label="Avaliação 5 de 5 estrelas">
                   {"★★★★★".split("").map((star, i) => (
                     <span key={i} className="text-lg">{star}</span>
                   ))}
@@ -674,12 +634,12 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-bold text-slate-900">Rogério Martins da Costa</span>
-                    <span className="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <span className="bg-emerald-100 text-emerald-900 text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
                       Consulta verificada <CheckCircle2 className="w-3 h-3" />
                     </span>
                   </div>
                 </div>
-                <div className="flex text-emerald-600">
+                <div className="flex text-emerald-700" aria-label="Avaliação 5 de 5 estrelas">
                   {"★★★★★".split("").map((star, i) => (
                     <span key={i} className="text-lg">{star}</span>
                   ))}
@@ -698,13 +658,7 @@ export default function Home() {
       <section className="py-24 px-6 bg-[#F8FAFC]">
         <div className="max-w-6xl mx-auto">
           
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="text-center mb-16 max-w-3xl mx-auto"
-          >
+          <div className="text-center mb-16 max-w-3xl mx-auto">
             <span className="text-xs font-semibold tracking-widest text-emerald-800 uppercase mb-2 block">
               Especialidades & Procedimentos
             </span>
@@ -714,42 +668,15 @@ export default function Home() {
             <p className="text-slate-600 text-base md:text-lg font-light leading-relaxed">
               Atendimento focado na precisão diagnóstica, bem-estar e plano terapêutico sob medida.
             </p>
-          </motion.div>
+          </div>
 
-          {/* Cards com Transição Sequencial Fluida (Staggered Fade-in) */}
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.1 }}
-            variants={{
-              hidden: { opacity: 0 },
-              visible: {
-                opacity: 1,
-                transition: {
-                  staggerChildren: 0.14,
-                  delayChildren: 0.1
-                }
-              }
-            }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             
             {/* Card 1 */}
-            <motion.div 
-              variants={{
-                hidden: { opacity: 0, y: 25, scale: 0.98 },
-                visible: { 
-                  opacity: 1, 
-                  y: 0, 
-                  scale: 1,
-                  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } 
-                }
-              }}
-              className="bg-white p-8 rounded-xl shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md hover:border-slate-300 transition-all duration-300"
-            >
+            <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md hover:border-slate-300 transition-all duration-300">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center mb-6">
-                  <Stethoscope className="w-6 h-6 text-emerald-700" />
+                  <Stethoscope className="w-6 h-6 text-emerald-700" aria-hidden="true" />
                 </div>
                 <h3 className="text-xl font-heading font-semibold mb-3 text-slate-900">
                   Vasectomia e Procedimentos Cirúrgicos
@@ -758,24 +685,13 @@ export default function Home() {
                   Abordagem segura e cuidadosa para procedimentos urológicos, priorizando o conforto pós-operatório e rápida recuperação do paciente.
                 </p>
               </div>
-            </motion.div>
+            </div>
             
             {/* Card 2 */}
-            <motion.div 
-              variants={{
-                hidden: { opacity: 0, y: 25, scale: 0.98 },
-                visible: { 
-                  opacity: 1, 
-                  y: 0, 
-                  scale: 1,
-                  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } 
-                }
-              }}
-              className="bg-white p-8 rounded-xl shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md hover:border-slate-300 transition-all duration-300"
-            >
+            <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md hover:border-slate-300 transition-all duration-300">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center mb-6">
-                  <Activity className="w-6 h-6 text-emerald-700" />
+                  <Activity className="w-6 h-6 text-emerald-700" aria-hidden="true" />
                 </div>
                 <h3 className="text-xl font-heading font-semibold mb-3 text-slate-900">
                   Cálculos Renais e Endourologia
@@ -784,24 +700,13 @@ export default function Home() {
                   Tratamento clínico e técnicas minimamente invasivas a laser para a fragmentação e remoção ágil de cálculos urinários.
                 </p>
               </div>
-            </motion.div>
+            </div>
 
             {/* Card 3 */}
-            <motion.div 
-              variants={{
-                hidden: { opacity: 0, y: 25, scale: 0.98 },
-                visible: { 
-                  opacity: 1, 
-                  y: 0, 
-                  scale: 1,
-                  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } 
-                }
-              }}
-              className="bg-white p-8 rounded-xl shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md hover:border-slate-300 transition-all duration-300"
-            >
+            <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md hover:border-slate-300 transition-all duration-300">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center mb-6">
-                  <Shield className="w-6 h-6 text-emerald-700" />
+                  <Shield className="w-6 h-6 text-emerald-700" aria-hidden="true" />
                 </div>
                 <h3 className="text-xl font-heading font-semibold mb-3 text-slate-900">
                   Prevenção e Alterações na Próstata
@@ -810,24 +715,13 @@ export default function Home() {
                   Acompanhamento preventivo completo da saúde masculina (40+), rastreamento precoce e conduta responsável para hiperplasia prostática.
                 </p>
               </div>
-            </motion.div>
+            </div>
 
             {/* Card 4 */}
-            <motion.div 
-              variants={{
-                hidden: { opacity: 0, y: 25, scale: 0.98 },
-                visible: { 
-                  opacity: 1, 
-                  y: 0, 
-                  scale: 1,
-                  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } 
-                }
-              }}
-              className="bg-white p-8 rounded-xl shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md hover:border-slate-300 transition-all duration-300"
-            >
+            <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md hover:border-slate-300 transition-all duration-300">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center mb-6">
-                  <Award className="w-6 h-6 text-emerald-700" />
+                  <Award className="w-6 h-6 text-emerald-700" aria-hidden="true" />
                 </div>
                 <h3 className="text-xl font-heading font-semibold mb-3 text-slate-900">
                   Transplante Renal e Cirurgias de Alta Complexidade
@@ -836,24 +730,13 @@ export default function Home() {
                   Experiência acumulada em grandes hospitais de Goiânia, com histórico em equipes de referência cirúrgica e casos altamente complexos.
                 </p>
               </div>
-            </motion.div>
+            </div>
 
             {/* Card 5 - Destaque em 2 colunas com CTA integrado */}
-            <motion.div 
-              variants={{
-                hidden: { opacity: 0, y: 25, scale: 0.98 },
-                visible: { 
-                  opacity: 1, 
-                  y: 0, 
-                  scale: 1,
-                  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } 
-                }
-              }}
-              className="bg-white p-8 rounded-xl shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md hover:border-slate-300 transition-all duration-300 md:col-span-2 lg:col-span-2"
-            >
+            <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md hover:border-slate-300 transition-all duration-300 md:col-span-2 lg:col-span-2">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center mb-6">
-                  <Sparkles className="w-6 h-6 text-emerald-700" />
+                  <Sparkles className="w-6 h-6 text-emerald-700" aria-hidden="true" />
                 </div>
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                   <div className="max-w-xl">
@@ -866,16 +749,10 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
-          <motion.div 
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="mt-16 text-center flex flex-col items-center gap-6"
-          >
+          <div className="mt-16 text-center flex flex-col items-center gap-6">
             <p className="text-slate-600 text-xs md:text-sm uppercase tracking-widest font-medium text-center">
               Cada paciente exige escuta atenta, exame clínico detalhado e conduta personalizada.
             </p>
@@ -887,20 +764,14 @@ export default function Home() {
               <span>Avaliar meu caso</span>
               <ArrowRight className="w-4 h-4 text-emerald-400" aria-hidden="true" />
             </button>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* 4. Autoridade e Trajetória */}
       <section className="py-24 px-6 bg-[#e1e1e1]">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-16">
-          <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="w-full md:w-5/12"
-          >
+          <div className="w-full md:w-5/12">
             <span className="text-xs font-semibold tracking-widest text-emerald-800 uppercase mb-2 block text-center">
               Sobre mim
             </span>
@@ -920,16 +791,10 @@ export default function Home() {
                 <span className="text-xs text-slate-300">CRM-GO 5778 • RQE 1650</span>
               </div>
             </div>
-          </motion.div>
+          </div>
           
-          <motion.div 
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="w-full md:w-7/12"
-          >
-            <span className="text-xs font-semibold tracking-widest text-[#1b344a]/70 uppercase mb-2 block">
+          <div className="w-full md:w-7/12">
+            <span className="text-xs font-semibold tracking-widest text-[#1b344a] uppercase mb-2 block">
               Tradição e Experiência Médica
             </span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-normal text-[#1b344a] mb-6">
@@ -949,15 +814,15 @@ export default function Home() {
 
             <ul className="space-y-3.5 mb-10">
               <li className="flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="text-slate-800 text-sm md:text-base font-normal">Formação e residência médica pela prestigiada Universidade Federal de Goiás (UFG).</span>
               </li>
               <li className="flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="text-slate-800 text-sm md:text-base font-normal">Membro da Sociedade Brasileira de Urologia (SBU) com Título de Especialista pela AMB.</span>
               </li>
               <li className="flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="text-slate-800 text-sm md:text-base font-normal">Vasta experiência em cirurgias urológicas, transplantes renais e procedimentos de alta complexidade.</span>
               </li>
             </ul>
@@ -969,7 +834,7 @@ export default function Home() {
             >
               Conheça meu atendimento
             </button>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -997,22 +862,9 @@ export default function Home() {
               <div className="space-y-6">
                 
                 {/* Endereço 1 - Edifício das Clínicas */}
-                <motion.div 
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.1 }}
-                  role="button"
-                  tabIndex={0}
-                  aria-pressed={activeLocation === 'clinicas'}
+                <div 
                   onClick={() => setActiveLocation('clinicas')}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setActiveLocation('clinicas');
-                    }
-                  }}
-                  className={`p-5 rounded-2xl border transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-400/70 ${
+                  className={`p-5 rounded-2xl border transition-all cursor-pointer ${
                     activeLocation === 'clinicas'
                       ? 'bg-white/[0.06] border-emerald-500/50 shadow-md ring-1 ring-emerald-500/20'
                       : 'bg-white/[0.02] border-white/5 hover:bg-white/[0.04] hover:border-white/10'
@@ -1020,23 +872,33 @@ export default function Home() {
                 >
                   <div className="flex items-start gap-4">
                     <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 mt-0.5">
-                      <MapPin className="w-5 h-5 text-emerald-400" />
+                      <MapPin className="w-5 h-5 text-emerald-400" aria-hidden="true" />
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center justify-between gap-2 mb-1">
                         <span className="text-xs font-semibold tracking-wider text-emerald-400 uppercase font-body">
                           Endereço 1
                         </span>
-                        {activeLocation === 'clinicas' && (
-                          <span className="text-[10px] text-emerald-300 bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-medium">
-                            Ativo no mapa
-                          </span>
-                        )}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setActiveLocation('clinicas');
+                          }}
+                          aria-pressed={activeLocation === 'clinicas'}
+                          className={`text-[11px] px-2.5 py-0.5 rounded-full font-medium border transition-colors ${
+                            activeLocation === 'clinicas'
+                              ? 'text-emerald-200 bg-emerald-500/20 border-emerald-500/40'
+                              : 'text-slate-200 bg-white/5 border-white/15 hover:bg-white/10'
+                          }`}
+                        >
+                          {activeLocation === 'clinicas' ? 'Ativo no mapa' : 'Ver no mapa'}
+                        </button>
                       </div>
                       <h3 className="font-heading font-semibold text-lg text-white mb-1.5">
                         Edifício das Clínicas
                       </h3>
-                      <p className="text-slate-300 text-sm leading-relaxed font-body">
+                      <p className="text-slate-200 text-sm leading-relaxed font-body">
                         Av. Ismerino S. de Carvalho, nº 595, Sala 204<br />
                         Setor Aeroporto, Goiânia - GO<br />
                         CEP: 74075-040
@@ -1044,38 +906,25 @@ export default function Home() {
 
                       <div className="mt-4 pt-3.5 border-t border-white/10 flex items-start gap-3">
                         <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 mt-0.5">
-                          <Clock className="w-4 h-4 text-emerald-400" />
+                          <Clock className="w-4 h-4 text-emerald-400" aria-hidden="true" />
                         </div>
                         <div>
                           <h4 className="font-heading font-semibold text-sm text-white mb-0.5">
                             Horário de Atendimento
                           </h4>
-                          <p className="text-slate-300 text-xs sm:text-sm leading-relaxed font-body">
+                          <p className="text-slate-200 text-xs sm:text-sm leading-relaxed font-body">
                             Segunda, Quarta, Quinta e Sexta: 09h às 12h e 14h às 18h
                           </p>
                         </div>
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </div>
 
                 {/* Endereço 2 - Hospital do Rim */}
-                <motion.div 
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.2 }}
-                  role="button"
-                  tabIndex={0}
-                  aria-pressed={activeLocation === 'rim'}
+                <div 
                   onClick={() => setActiveLocation('rim')}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setActiveLocation('rim');
-                    }
-                  }}
-                  className={`p-5 rounded-2xl border transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-400/70 ${
+                  className={`p-5 rounded-2xl border transition-all cursor-pointer ${
                     activeLocation === 'rim'
                       ? 'bg-white/[0.06] border-emerald-500/50 shadow-md ring-1 ring-emerald-500/20'
                       : 'bg-white/[0.02] border-white/5 hover:bg-white/[0.04] hover:border-white/10'
@@ -1090,20 +939,30 @@ export default function Home() {
                         <span className="text-xs font-semibold tracking-wider text-emerald-400 uppercase font-body">
                           Endereço 2
                         </span>
-                        {activeLocation === 'rim' && (
-                          <span className="text-[10px] text-emerald-300 bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-medium">
-                            Ativo no mapa
-                          </span>
-                        )}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setActiveLocation('rim');
+                          }}
+                          aria-pressed={activeLocation === 'rim'}
+                          className={`text-[11px] px-2.5 py-0.5 rounded-full font-medium border transition-colors ${
+                            activeLocation === 'rim'
+                              ? 'text-emerald-200 bg-emerald-500/20 border-emerald-500/40'
+                              : 'text-slate-200 bg-white/5 border-white/15 hover:bg-white/10'
+                          }`}
+                        >
+                          {activeLocation === 'rim' ? 'Ativo no mapa' : 'Ver no mapa'}
+                        </button>
                       </div>
                       <h3 className="font-heading font-semibold text-lg text-white mb-1.5">
                         Hospital do Rim
                       </h3>
-                      <p className="text-slate-300 text-sm leading-relaxed font-body">
+                      <p className="text-slate-200 text-sm leading-relaxed font-body">
                         Alameda das Rosas, 2041 — Setor Oeste, Goiânia - GO<br />
                         CEP: 74125-010
                       </p>
-                      <p className="text-slate-300 text-sm leading-relaxed font-body mt-1">
+                      <p className="text-slate-200 text-sm leading-relaxed font-body mt-1">
                         Agendamentos pelo número:{' '}
                         <a 
                           href="tel:6230963200" 
@@ -1111,7 +970,7 @@ export default function Home() {
                             e.stopPropagation();
                             trackPhoneClick('hospital_rim');
                           }} 
-                          className="text-emerald-400 hover:text-emerald-300 font-medium underline underline-offset-2 transition-colors"
+                          className="text-emerald-300 hover:text-emerald-200 font-medium underline underline-offset-2 transition-colors"
                         >
                           (62) 3096-3200
                         </a>
@@ -1119,41 +978,35 @@ export default function Home() {
 
                       <div className="mt-4 pt-3.5 border-t border-white/10 flex items-start gap-3">
                         <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 mt-0.5">
-                          <Clock className="w-4 h-4 text-emerald-400" />
+                          <Clock className="w-4 h-4 text-emerald-400" aria-hidden="true" />
                         </div>
                         <div>
                           <h4 className="font-heading font-semibold text-sm text-white mb-0.5">
                             Horário de Atendimento
                           </h4>
-                          <p className="text-slate-300 text-xs sm:text-sm leading-relaxed font-body">
+                          <p className="text-slate-200 text-xs sm:text-sm leading-relaxed font-body">
                             Segunda e quinta: Das 16h às 19h
                           </p>
                         </div>
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </div>
 
                 {/* Atendimento Particular e Planos de Saúde */}
-                <motion.div 
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.3 }}
-                  className="flex items-start gap-4 px-2 pt-1"
-                >
+                <div className="flex items-start gap-4 px-2 pt-1">
                   <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 mt-0.5">
-                    <Phone className="w-5 h-5 text-emerald-400" />
+                    <Phone className="w-5 h-5 text-emerald-400" aria-hidden="true" />
                   </div>
                   <div>
                     <h3 className="font-heading font-semibold text-base text-white mb-1">
                       Atendimento Particular e Planos de Saúde
                     </h3>
-                    <p className="text-slate-300 text-sm leading-relaxed font-body">
+                    <p className="text-slate-200 text-sm leading-relaxed font-body">
                       Consultas particulares e convênios (Unimed, Geap Saúde, Caixa Saúde, AFFEGO, Itaú Saúde e outros).
                     </p>
                   </div>
-                </motion.div>
+                </div>
 
               </div>
 
@@ -1162,7 +1015,7 @@ export default function Home() {
                 <button 
                   type="button"
                   onClick={() => handleWhatsApp('contato_mapa')} 
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-3.5 px-6 rounded-xl transition-all shadow-lg shadow-emerald-950/40 flex items-center justify-center gap-2 text-sm transform hover:scale-[1.01] active:scale-[0.99]"
+                  className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-medium py-3.5 px-6 rounded-xl transition-all shadow-lg shadow-emerald-950/40 flex items-center justify-center gap-2 text-sm transform hover:scale-[1.01] active:scale-[0.99]"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   <span>Agendar Consulta via WhatsApp</span>
@@ -1193,8 +1046,8 @@ export default function Home() {
                     onClick={() => setActiveLocation('clinicas')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 ${
                       activeLocation === 'clinicas'
-                        ? 'bg-emerald-600 text-white shadow-sm font-semibold'
-                        : 'text-slate-300 hover:text-white hover:bg-white/5'
+                        ? 'bg-emerald-700 text-white shadow-sm font-semibold'
+                        : 'text-slate-200 hover:text-white hover:bg-white/5'
                     }`}
                   >
                     <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1206,8 +1059,8 @@ export default function Home() {
                     onClick={() => setActiveLocation('rim')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 ${
                       activeLocation === 'rim'
-                        ? 'bg-emerald-600 text-white shadow-sm font-semibold'
-                        : 'text-slate-300 hover:text-white hover:bg-white/5'
+                        ? 'bg-emerald-700 text-white shadow-sm font-semibold'
+                        : 'text-slate-200 hover:text-white hover:bg-white/5'
                     }`}
                   >
                     <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1540,24 +1393,20 @@ export default function Home() {
       </div>
 
       {/* 8. Botão Flutuante Voltar ao Topo */}
-      <AnimatePresence>
-        {showBackToTop && (
-          <motion.button
-            type="button"
-            onClick={scrollToTop}
-            initial={{ opacity: 0, scale: 0.8, y: 15 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 15 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            whileHover={{ scale: 1.08, y: -2 }}
-            whileTap={{ scale: 0.95 }}
-            aria-label="Voltar ao Topo"
-            className="fixed bottom-24 md:bottom-8 right-6 z-40 w-12 h-12 rounded-full bg-[#1b344a]/95 hover:bg-[#1b344a] text-white shadow-xl hover:shadow-2xl border border-white/20 flex items-center justify-center transition-all group focus:outline-none focus:ring-2 focus:ring-emerald-400/50"
-          >
-            <ArrowUp className="w-5 h-5 text-slate-200 group-hover:text-emerald-400 group-hover:-translate-y-0.5 transition-all duration-200" aria-hidden="true" />
-          </motion.button>
-        )}
-      </AnimatePresence>
+      <button
+        type="button"
+        onClick={scrollToTop}
+        aria-label="Voltar ao Topo"
+        aria-hidden={!showBackToTop}
+        tabIndex={showBackToTop ? 0 : -1}
+        className={`fixed bottom-24 md:bottom-8 right-6 z-40 w-12 h-12 rounded-full bg-[#1b344a]/95 hover:bg-[#1b344a] text-white shadow-xl hover:shadow-2xl border border-white/20 flex items-center justify-center transition-all duration-200 group focus:outline-none focus:ring-2 focus:ring-emerald-400/50 ${
+          showBackToTop
+            ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 scale-90 translate-y-3 pointer-events-none'
+        }`}
+      >
+        <ArrowUp className="w-5 h-5 text-slate-200 group-hover:text-emerald-400 group-hover:-translate-y-0.5 transition-all duration-200" aria-hidden="true" />
+      </button>
 
     </div>
   );
