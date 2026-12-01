@@ -1,0 +1,96 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const SITE_URL = 'https://alexandresaviourologista.vercel.app';
+const distDir = path.resolve('dist');
+const ssrDir = path.resolve('dist-ssr');
+const templatePath = path.join(distDir, 'index.html');
+const serverEntryPath = path.join(ssrDir, 'entry-server.js');
+
+const routes = [
+  {
+    path: '/',
+    output: path.join(distDir, 'index.html'),
+    title: 'Dr. Alexandre Sávio | Urologista em Goiânia (CRM-GO 5778 | RQE 1650)',
+    description:
+      'Dr. Alexandre Sávio, Urologista em Goiânia (CRM-GO 5778 | RQE 1650). +30 anos em próstata, cálculo renal e vasectomia. Particular, Unimed, Geap, Caixa, AFFEGO e Itaú.',
+    canonical: `${SITE_URL}/`,
+  },
+  {
+    path: '/privacidade',
+    output: path.join(distDir, 'privacidade', 'index.html'),
+    title: 'Política de Privacidade (LGPD) | Dr. Alexandre Sávio — Urologista em Goiânia',
+    description:
+      'Política de Privacidade e Proteção de Dados (LGPD) do consultório do Dr. Alexandre Sávio, Médico Urologista em Goiânia (CRM-GO 5778).',
+    canonical: `${SITE_URL}/privacidade`,
+  },
+  {
+    path: '/termos',
+    output: path.join(distDir, 'termos', 'index.html'),
+    title: 'Termos de Atendimento | Dr. Alexandre Sávio — Urologista em Goiânia',
+    description:
+      'Termos de Atendimento do Dr. Alexandre Sávio, Médico Urologista em Goiânia (CRM-GO 5778). Regras de consultas particulares, planos de saúde, reembolso e agendamentos.',
+    canonical: `${SITE_URL}/termos`,
+  },
+];
+
+function applyRouteMeta(html, route) {
+  return html
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${route.title}</title>`)
+    .replace(
+      /<meta\s+name="description"\s+content="[^"]*"\s*\/>/i,
+      `<meta name="description" content="${route.description}" />`
+    )
+    .replace(
+      /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/i,
+      `<link rel="canonical" href="${route.canonical}" />`
+    )
+    .replace(
+      /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/i,
+      `<meta property="og:url" content="${route.canonical}" />`
+    )
+    .replace(
+      /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/i,
+      `<meta property="og:title" content="${route.title}" />`
+    )
+    .replace(
+      /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/i,
+      `<meta property="og:description" content="${route.description}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/i,
+      `<meta name="twitter:title" content="${route.title}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/i,
+      `<meta name="twitter:description" content="${route.description}" />`
+    );
+}
+
+async function run() {
+  const template = fs.readFileSync(templatePath, 'utf-8');
+  const { render } = await import(pathToFileURL(serverEntryPath).href);
+
+  for (const route of routes) {
+    const appHtml = render(route.path);
+    const withMeta = applyRouteMeta(template, route);
+    const finalHtml = withMeta.replace(
+      '<div id="root"></div>',
+      `<div id="root">${appHtml}</div>`
+    );
+
+    fs.mkdirSync(path.dirname(route.output), { recursive: true });
+    fs.writeFileSync(route.output, finalHtml, 'utf-8');
+
+    const h1Count = (finalHtml.match(/<h1\b/gi) || []).length;
+    console.log(`[prerender] ${route.path} -> ${path.relative(process.cwd(), route.output)} (h1: ${h1Count})`);
+  }
+
+  fs.rmSync(ssrDir, { recursive: true, force: true });
+}
+
+run().catch((err) => {
+  console.error('[prerender] Failed:', err);
+  process.exit(1);
+});
