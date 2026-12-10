@@ -30,7 +30,7 @@ export default function Home() {
   usePageMeta({
     title: 'Dr. Alexandre Sávio | Urologista em Goiânia (CRM-GO 5778 | RQE 1650)',
     description:
-      'Dr. Alexandre Sávio, Urologista em Goiânia (CRM-GO 5778 | RQE 1650). +30 anos em próstata, cálculo renal e vasectomia. Particular, Unimed, Geap, Caixa, AFFEGO e Itaú.',
+      'Urologista em Goiânia há +30 anos (CRM-GO 5778 | RQE 1650). Atendimento particular e convênios (Unimed, Geap, Caixa, AFFEGO e Itaú). Próstata , cálculo renal, vasectomia e cirurgias.',
     canonicalPath: '/',
   });
 
@@ -685,6 +685,13 @@ export default function Home() {
                   Abordagem segura e cuidadosa para procedimentos urológicos, priorizando o conforto pós-operatório e rápida recuperação do paciente.
                 </p>
               </div>
+              <Link
+                to="/vasectomia-goiania"
+                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 hover:text-emerald-900 underline underline-offset-4 transition-colors"
+              >
+                <span>Saiba tudo sobre Vasectomia em Goiânia</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
             </div>
             
             {/* Card 2 */}
@@ -700,6 +707,13 @@ export default function Home() {
                   Tratamento clínico e técnicas minimamente invasivas a laser para a fragmentação e remoção ágil de cálculos urinários.
                 </p>
               </div>
+              <Link
+                to="/calculo-renal-goiania"
+                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 hover:text-emerald-900 underline underline-offset-4 transition-colors"
+              >
+                <span>Ver tratamento de Cálculo Renal em Goiânia</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
             </div>
 
             {/* Card 3 */}
@@ -715,6 +729,13 @@ export default function Home() {
                   Acompanhamento preventivo completo da saúde masculina (40+), rastreamento precoce e conduta responsável para hiperplasia prostática.
                 </p>
               </div>
+              <Link
+                to="/prostata-goiania"
+                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 hover:text-emerald-900 underline underline-offset-4 transition-colors"
+              >
+                <span>Guia de Prevenção da Próstata em Goiânia</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
             </div>
 
             {/* Card 4 */}
@@ -749,6 +770,13 @@ export default function Home() {
                   </div>
                 </div>
               </div>
+              <Link
+                to="/infeccao-urinaria-sintomas-goiania"
+                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 hover:text-emerald-900 underline underline-offset-4 transition-colors"
+              >
+                <span>Saiba como investigar Infecções e Sintomas Urinários em Goiânia</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </div>
 
@@ -1209,14 +1237,23 @@ export default function Home() {
                                 + Outros convênios (consultar)
                               </span>
                             </div>
-                            <button
-                              type="button"
-                              onClick={() => handleWhatsApp('faq_planos')}
-                              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-emerald-800 hover:text-emerald-900 underline underline-offset-4 transition-colors"
-                            >
-                              <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                              <span>Clique aqui para consultar se o seu plano de saúde é aceito</span>
-                            </button>
+                            <div className="flex flex-wrap items-center gap-4">
+                              <button
+                                type="button"
+                                onClick={() => handleWhatsApp('faq_planos')}
+                                className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-emerald-800 hover:text-emerald-900 underline underline-offset-4 transition-colors"
+                              >
+                                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                                <span>Clique aqui para consultar se o seu plano de saúde é aceito</span>
+                              </button>
+                              <Link
+                                to="/urologista-unimed-goiania"
+                                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-700 hover:text-slate-900 underline underline-offset-4 transition-colors"
+                              >
+                                <span>Ver guia Unimed e convênios</span>
+                                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                              </Link>
+                            </div>
                           </div>
                         )}
                       </div>
@@ -1338,6 +1375,24 @@ export default function Home() {
                   <span className="inline-block text-[11px] text-blue-300 font-medium mt-1">Ver no Google &rarr;</span>
                 </div>
               </a>
+            </div>
+          </div>
+
+          {/* Guias de Procedimentos e Convênios (Linkagem Interna SEO/AEO) */}
+          <div className="w-full max-w-4xl border-t border-white/10 pt-8 mb-8">
+            <p className="text-xs font-semibold uppercase tracking-widest text-emerald-300 mb-3">
+              Guias de Especialidades e Convênios em Goiânia
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-slate-200">
+              <Link to="/vasectomia-goiania" className="hover:text-emerald-300 transition-colors underline underline-offset-4">Vasectomia em Goiânia</Link>
+              <span aria-hidden="true" className="text-slate-500">•</span>
+              <Link to="/calculo-renal-goiania" className="hover:text-emerald-300 transition-colors underline underline-offset-4">Cálculo Renal em Goiânia</Link>
+              <span aria-hidden="true" className="text-slate-500">•</span>
+              <Link to="/prostata-goiania" className="hover:text-emerald-300 transition-colors underline underline-offset-4">Especialista em Próstata</Link>
+              <span aria-hidden="true" className="text-slate-500">•</span>
+              <Link to="/infeccao-urinaria-sintomas-goiania" className="hover:text-emerald-300 transition-colors underline underline-offset-4">Infecções e Sintomas Urinários</Link>
+              <span aria-hidden="true" className="text-slate-500">•</span>
+              <Link to="/urologista-unimed-goiania" className="hover:text-emerald-300 transition-colors underline underline-offset-4">Urologista Unimed Goiânia</Link>
             </div>
           </div>
 

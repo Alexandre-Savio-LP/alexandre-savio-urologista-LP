@@ -7,6 +7,7 @@ declare global {
     dataLayer?: unknown[];
     fbq?: (...args: unknown[]) => void;
     GOOGLE_ADS_CONVERSION_ID?: string;
+    __loadGA4?: () => void;
   }
 }
 
@@ -16,11 +17,16 @@ declare global {
  */
 export function trackWhatsAppClick(location: string = 'cta_principal') {
   try {
+    if (typeof window !== 'undefined') {
+      window.__loadGA4?.();
+    }
+
     // 1. Google Analytics 4
     if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
       window.gtag('event', 'clique_whatsapp', {
         canal_destino: 'whatsapp',
         posicao_pagina: location,
+        transport_type: 'beacon',
       });
 
       // Se houver ID de conversão do Google Ads configurado
@@ -59,11 +65,16 @@ export function trackWhatsAppClick(location: string = 'cta_principal') {
  */
 export function trackDoctoraliaClick(location: string = 'geral') {
   try {
+    if (typeof window !== 'undefined') {
+      window.__loadGA4?.();
+    }
+
     // 1. Google Analytics 4
     if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
       window.gtag('event', 'clique_doctoralia', {
         canal_destino: 'doctoralia',
         posicao_pagina: location,
+        transport_type: 'beacon',
       });
     }
 
